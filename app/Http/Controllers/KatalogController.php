@@ -76,12 +76,12 @@ class KatalogController extends Controller
                 Format WAJIB JSON persis seperti ini:
                 {
                     \"plant\": \"{$tanaman->nama_tanaman}\",
-                    \"total_days\": [total durasi panen dalam hari],
+                    \"total_days\": [total durasi panen dalam hari, HARUS BERUPA ANGKA BULAT/INTEGER tunggal, BUKAN range],
                     \"stages\": [
-                        {\"phase\": \"Perkecambahan\", \"days\": [durasi fase ini], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"},
-                        {\"phase\": \"Vegetatif\", \"days\": [durasi fase ini], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"},
-                        {\"phase\": \"Pembungaan/Pembuahan\", \"days\": [durasi fase ini], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"},
-                        {\"phase\": \"Pemanenan\", \"days\": [durasi fase ini], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"}
+                        {\"phase\": \"Perkecambahan\", \"days\": [durasi fase ini, HARUS ANGKA BULAT/INTEGER tunggal (contoh: 14), DILARANG MENGGUNAKAN RANGE seperti 7-14], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"},
+                        {\"phase\": \"Vegetatif\", \"days\": [durasi fase ini, HARUS ANGKA BULAT/INTEGER tunggal, BUKAN range], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"},
+                        {\"phase\": \"Pembungaan/Pembuahan\", \"days\": [durasi fase ini, HARUS ANGKA BULAT/INTEGER tunggal, BUKAN range], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"},
+                        {\"phase\": \"Pemanenan\", \"days\": [durasi fase ini, HARUS ANGKA BULAT/INTEGER tunggal, BUKAN range], \"action\": \"[tips/aksi perawatan spesifik untuk fase ini]\"}
                     ]
                 }
                 Hanya kembalikan JSON object murni tanpa markdown blocks.";
@@ -106,6 +106,8 @@ class KatalogController extends Controller
                     $result = $response->json();
                     $aiText = $result['choices'][0]['message']['content'] ?? '';
                     $jsonText = preg_replace('/```json\s*|```/', '', $aiText);
+                    // Perbaikan ekstra: jika AI masih bandel mengirimkan range (misal "days": 14-28 tanpa kutip), kita ambil angka terbesarnya.
+                    $jsonText = preg_replace('/:\s*(\d+)\s*-\s*(\d+)/', ': $2', $jsonText);
                     $decoded = json_decode(trim($jsonText), true);
                     
                     if ($decoded) {

@@ -200,7 +200,7 @@
         </div>
         @endif
 
-        <form action="{{ route('admin.settings.update') }}" method="POST" id="settingsForm">
+        <form action="{{ route('admin.settings.update') }}" method="POST" id="settingsForm" enctype="multipart/form-data">
             @csrf
             <div style="display:grid;gap:16px;">
 
@@ -358,6 +358,16 @@
                         <div class="field-group">
                             <label class="field-label">Teks Pro Tips</label>
                             <textarea name="sidebar_protips" class="field-textarea" rows="2">{{ $settings['sidebar_protips']->value ?? '' }}</textarea>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Logo UrbanFarm</label>
+                            @if(isset($settings['app_logo']) && $settings['app_logo']->value)
+                                <div style="margin-bottom: 12px; background: #0d2e16; padding: 12px; border-radius: 12px; display: inline-block;">
+                                    <img src="{{ asset('storage/' . $settings['app_logo']->value) }}" alt="Logo App" style="height: 40px; border-radius: 8px; object-fit: contain;">
+                                </div>
+                            @endif
+                            <input type="file" name="app_logo" accept="image/*" class="field-input">
+                            <div style="font-size: 11px; color: #9ca3af; margin-top: 6px;">Format yang disarankan: PNG transparan atau SVG. Ukuran proporsional.</div>
                         </div>
                         <button type="submit" class="btn-save"><i data-lucide="save" style="width:14px;height:14px;"></i> Simpan</button>
                     </div>

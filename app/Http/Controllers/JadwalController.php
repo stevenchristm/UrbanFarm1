@@ -33,17 +33,17 @@ class JadwalController extends Controller
                 $dtSekarang = Carbon::today();
                 $j->hariKe = (int) $dtTanam->diffInDays($dtSekarang) + 1;
                 
-                // Ambil durasi panen asli dari AI (atau default 90 jika data lama)
-                $j->totalHariPanen = $j->durasi_panen ?: 90;
-                $j->progresPersen = min(round(($j->hariKe / $j->totalHariPanen) * 100), 100);
+                // Ambil durasi panen asli dari AI
+                $j->totalHariPanen = $j->getDurasiPanenSync();
+                $j->progresPersen = min(round(($j->hariKe / max(1, $j->totalHariPanen)) * 100), 100);
             } else {
                 $j->hariKe = 1;
-                $j->totalHariPanen = 90;
+                $j->totalHariPanen = $j->getDurasiPanenSync();
                 $j->progresPersen = 0;
             }
             
-            // 3. Ambil Tugas dari DB atau Fallback Hardcoded
-            $details = $j->details()->where('hari_ke', $j->hariKe)->get();
+            // 3. Ambil Tugas dari DB atau Fallback AI Dynamis
+            $details = $j->getOrCreateTugasHariIni($j->hariKe);
             $daftarTugas = [];
 
             if ($details->isNotEmpty()) {
@@ -64,7 +64,7 @@ class JadwalController extends Controller
                         'name' => $d->kegiatan,
                         'description' => $d->deskripsi,
                         'fase' => $d->fase,
-                        'alat_bahan' => $d->alat_bahan,
+                        'alat_bahan' => is_string($d->alat_bahan) ? json_decode($d->alat_bahan, true) : $d->alat_bahan,
                         'category' => $d->kategori,
                         'time' => $time,
                         'start_num' => $start_num,
@@ -72,11 +72,9 @@ class JadwalController extends Controller
                     ];
                 }
             } else {
-                // Fallback untuk data lama
+                // Fallback terakhir jika AI juga gagal
                 $daftarTugas = [
-                    ['step' => 1, 'name' => "Siram Pagi & Nutrisi", 'time' => '07:00 - 09:00', 'start_num' => 700, 'end_num' => 900, 'category' => 'Penyiraman'],
-                    ['step' => 2, 'name' => "Cek Kelembaban Media", 'time' => '13:00 - 15:00', 'start_num' => 1300, 'end_num' => 1500, 'category' => 'Lainnya'],
-                    ['step' => 3, 'name' => "Siram Sore & Cek Hama", 'time' => '17:00 - 19:00', 'start_num' => 1700, 'end_num' => 1900, 'category' => 'Penyiraman'],
+                    ['step' => 1, 'name' => "Pemantauan (Menunggu AI)", 'time' => '07:00 - 09:00', 'start_num' => 700, 'end_num' => 900, 'category' => 'Lainnya', 'alat_bahan' => null, 'fase' => 'Fase Aktif', 'description' => 'Sistem sedang mencoba memuat instruksi spesifik.'],
                 ];
             }
 

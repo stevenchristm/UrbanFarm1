@@ -139,80 +139,9 @@ class DashboardController extends Controller
             'tanggal_tanam' => $request->tanggal,
         ]);
 
-        // --- GENERATE AI SCHEDULE ---
-        try {
-            $tanaman = KatalogTanaman::query()->where('nama_tanaman', $request->tanaman)->first();
-            $weatherKey = env('OPENWEATHER_API_KEY');
-            $groqKey = env('GROQ_API_KEY');
-
-            // 1. Ambil Cuaca (Default Malang)
-            $weatherUrl = "https://api.openweathermap.org/data/2.5/weather?q=Malang&appid={$weatherKey}&units=metric&lang=id";
-            $weatherResponse = Http::get($weatherUrl);
-            $weatherData = $weatherResponse->json();
-
-            $temp = $weatherData['main']['temp'] ?? 27;
-            $humidity = $weatherData['main']['humidity'] ?? 70;
-            $desc = $weatherData['weather'][0]['description'] ?? 'cerah';
-
-            // 2. Siapkan Prompt (Dengan Null-Safety)
-            $suhuMin = $tanaman->suhu_min ?? 20;
-            $suhuMax = $tanaman->suhu_max ?? 30;
-            $cahayaJam = $tanaman->cahaya_jam ?? 12;
-            $humidityAvg = $tanaman->humidity_avg ?? 70;
-
-            $prompt = "Rancanglah jadwal perawatan harian otomatis untuk tanaman {$request->tanaman} mulai dari hari ke-1 hingga masa panen asli tanaman tersebut (jangan dipukul rata 90 hari, sesuaikan dengan siklus hidup aslinya). 
-            Gunakan data spesifikasi dari katalog sebagai acuan utama (suhu ideal {$suhuMin}°C - {$suhuMax}°C, kebutuhan cahaya {$cahayaJam} jam/hari, dan kelembapan {$humidityAvg}%). 
-            Sesuaikan instruksi kegiatan secara dinamis dengan membandingkannya terhadap kondisi cuaca real-time saat ini (suhu {$temp}°C, kelembapan {$humidity}%, dan kondisi {$desc}) agar rekomendasi penyiraman dan pemupukan menjadi akurat. 
-            Hasilkan output hanya dalam format JSON array yang berisi kolom: hari_ke, kegiatan, deskripsi, dan kategori agar dapat langsung disimpan ke dalam database sistem.";
-
-            // 3. Panggil Groq AI
-            $url = "https://api.groq.com/openai/v1/chat/completions";
-            $response = Http::withHeaders([
-                'Content-Type' => 'application/json',
-                'Authorization' => 'Bearer ' . $groqKey
-            ])
-                ->timeout(120)
-                ->post($url, [
-                "model" => "llama-3.3-70b-versatile",
-                "messages" => [
-                    ["role" => "user", "content" => $prompt]
-                ],
-                "temperature" => 0.5
-            ]);
-
-            if ($response->successful()) {
-                $result = $response->json();
-                $aiText = $result['choices'][0]['message']['content'] ?? '';
-
-                // Bersihkan Markdown JSON jika ada
-                $jsonText = preg_replace('/```json\s*|```/', '', $aiText);
-                $tasks = json_decode(trim($jsonText), true);
-
-                if (is_array($tasks)) {
-                    $maxHari = 0;
-                    foreach ($tasks as $task) {
-                        PenjadwalanDetail::query()->create([
-                            'penjadwalan_id' => $penjadwalan->id,
-                            'hari_ke' => $task['hari_ke'],
-                            'kegiatan' => $task['kegiatan'],
-                            'deskripsi' => $task['deskripsi'],
-                            'kategori' => $task['kategori'],
-                        ]);
-                        if ($task['hari_ke'] > $maxHari) {
-                            $maxHari = $task['hari_ke'];
-                        }
-                    }
-
-                    // Update durasi_panen di tabel penjadwalans berdasarkan hari terakhir dari AI
-                    if ($maxHari > 0) {
-                        $penjadwalan->update(['durasi_panen' => $maxHari]);
-                    }
-                }
-            }
-        } catch (\Exception $e) {
-            // Jika AI gagal, jadwal tetap terbuat tanpa detail (user bisa manual/coba lagi)
-            Log::error('AI Schedule Generation Failed: ' . $e->getMessage());
-        }
+        // Penghasilan AI untuk tugas harian sekarang dilakukan secara dinamis 
+        // per hari melalui getOrCreateTugasHariIni di model Penjadwalan, 
+        // sehingga membandingkannya dengan cuaca real-time menjadi lebih akurat.
 
         return back()->with('success', 'Jadwal berhasil dibuat!');
     }
@@ -389,9 +318,8 @@ class DashboardController extends Controller
                 });
 
                 $tanamanInfo = $katalogRaw->get($j->nama_tanaman);
-                $estimasiKatalog = $tanamanInfo ? $tanamanInfo->estimasi_hari_panen : 90;
                 
-                $j->totalHariPanen = $j->durasi_panen ?: $estimasiKatalog;
+                $j->totalHariPanen = $j->getDurasiPanenSync();
                 $j->hariKe = $hariKe;
                 $j->progresPersen = min(round(($hariKe / $j->totalHariPanen) * 100), 100);
                 
@@ -401,7 +329,7 @@ class DashboardController extends Controller
                 $j->tugas_persen = min(100, round(($logSelesaiCount / $tugasCountReal) * 100));
             } else {
                 $tanamanInfo = $katalogRaw->get($j->nama_tanaman);
-                $j->totalHariPanen = $tanamanInfo ? $tanamanInfo->estimasi_hari_panen : 90;
+                $j->totalHariPanen = $j->getDurasiPanenSync();
                 $j->progresPersen = 0;
                 $j->daftar_tugas_hari_ini = collect();
             }

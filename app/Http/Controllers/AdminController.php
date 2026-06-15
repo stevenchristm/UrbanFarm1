@@ -53,14 +53,25 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('settings'));
     }
 
-    // Simpan perubahan settings
     public function updateSettings(Request $request)
     {
         $data = $request->except(['_token', '_method']);
         foreach ($data as $key => $value) {
-            Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+            if ($request->hasFile($key)) {
+                $file = $request->file($key);
+                $path = $file->store('settings', 'public');
+                
+                $oldSetting = Setting::where('key', $key)->first();
+                if ($oldSetting && $oldSetting->value) {
+                    \Illuminate\Support\Facades\Storage::disk('public')->delete($oldSetting->value);
+                }
+                
+                Setting::updateOrCreate(['key' => $key], ['value' => $path]);
+            } elseif ($value !== null) {
+                Setting::updateOrCreate(['key' => $key], ['value' => $value]);
+            }
         }
-        return back()->with('success', 'Pengaturan teks berhasil disimpan! ✅');
+        return back()->with('success', 'Pengaturan berhasil disimpan! ✅');
     }
 
     // Logout admin

@@ -13,7 +13,9 @@ class UserController extends Controller
     public function index()
     {
         // Mengurutkan user yang sedang login agar berada di urutan pertama
-        $users = User::orderByRaw('CASE WHEN id_user = ? THEN 1 ELSE 2 END', [Auth::id()])
+        // Dan menyembunyikan akun admin
+        $users = User::where('role', '!=', 'admin')
+                     ->orderByRaw('CASE WHEN id_user = ? THEN 1 ELSE 2 END', [Auth::id()])
                      ->orderBy('nama', 'asc') // Opsional: urutkan sisanya berdasarkan nama
                      ->get();
                      
