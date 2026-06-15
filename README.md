@@ -1,59 +1,145 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1 align="center">🌱 UrbanFarm (Smart Cultivation Ecosystem)</h1>
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  Sistem Manajemen Agronomi Cerdas & Komunitas Petani Digital untuk ekosistem urban. Kini hadir dengan integrasi <b>Groq AI</b>, sistem penjadwalan dinamis, dan <i>Aesthetic Glassmorphism UI</i>.
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
+  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/Groq_AI-000000?style=for-the-badge&logo=openai&logoColor=white" alt="Groq AI" />
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📄 Deskripsi Sistem
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Project ini dirancang sebagai platform lengkap untuk manajemen lahan dan edukasi botani bagi petani modern. **UrbanFarm** menawarkan sinkronisasi jadwal secara *real-time*, asisten AI cerdas berbasis Groq, dan desain antarmuka yang sangat premium.
 
-## Learning Laravel
+* **Frontend**: Blade Templating dengan Tailwind CSS & Vanilla JavaScript untuk optimasi DOM tinggi.
+* **Backend**: Laravel Framework dengan arsitektur MVC yang kuat dan aman.
+* **Database**: MySQL Relasional dengan skema operasional lengkap (Users, Katalog, Lahan, Penjadwalan).
+* **AI Engine**: Terintegrasi secara penuh dengan **Groq API** (Llama-3) untuk pembuatan *lifecycle* tanaman dan interaksi *chatbot* pakar botani.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🎨 Premium Design Language: "Glassmorphism & Nature"
 
-## Laravel Sponsors
+Sistem ini menggunakan bahasa desain eksklusif yang menggabungkan elemen alam dengan antarmuka modern:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+* **High-End Glassmorphism**: Panel transparan dengan efek blur tinggi (`backdrop-filter: blur(24px)`) dan border kaca halus (`border-white/20`).
+* **Micro-interactions**: Efek pantulan cahaya (*glossy shine sweeps*), *staggered entrance fade-up*, dan *hover* dinamis pada ikon/list menu.
+* **Nature Color Palette**: Gradasi warna hijau zamrud (*emerald*) dan hijau hutan yang memberikan nuansa asri, premium, dan profesional.
+* **Responsive Mastery**: Antarmuka yang tetap elegan baik di layar desktop lebar maupun perangkat ponsel.
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## 🛠️ Fitur Produksi Terkini
 
-## Contributing
+* **AI Agronomist Chat**: Asisten pintar berbasis Llama-3 (Groq API) yang siap menjawab segala pertanyaan seputar botani, hama, dan pemupukan.
+* **Dynamic AI Lifecycle**: Durasi panen dan daftar tugas (*tasks*) harian di-"Alur Kerja" digenerate secara spesifik untuk setiap tanaman menggunakan kecerdasan buatan, bukan angka statis.
+* **Global CMS & Live Config**: Admin dapat mengubah Judul, Subjudul, Teks Pro Tips, hingga mengunggah **Logo Aplikasi** secara langsung dari Dashboard tanpa menyentuh kode sama sekali.
+* **Video Edukasi Interaktif**: Halaman Katalog (Edukasi Bibit) dilengkapi pemutar *embedded video YouTube* untuk lebih dari 20+ jenis tanaman.
+* **Real-time Notifications (Reverb)**: Pemberitahuan *toast global* ketika ada jadwal tanaman yang harus dikerjakan hari ini, berjalan asinkronus menggunakan Laravel Reverb.
+* **Komunitas Petani Digital**: Fitur jejaring sosial sederhana untuk melihat petani aktif lainnya (menggunakan *role filtering* secara otomatis).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## 🔑 Akun Akses
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@urbanfarm.com` | `admin123` |
+| **Petani (User)** | `user@urbanfarm.com` (atau register baru) | `user123` |
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🚀 Instalasi & Cara Menjalankan
 
-## License
+### 1. Prasyarat
+* **PHP** (v8.2+)
+* **Composer** (v2+)
+* **Node.js** (v18+)
+* **MySQL/MariaDB** (XAMPP/Laragon direkomendasikan)
+* **Groq API Key** (Daftar di console.groq.com)
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 2. Setup Database
+1. Buka **phpMyAdmin** atau *Database Client* favorit Anda.
+2. Buat database baru bernama `urban_farm`.
+
+### 3. Konfigurasi Environment
+Salin file `.env.example` menjadi `.env` lalu sesuaikan konfigurasi berikut:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=urban_farm
+DB_USERNAME=root
+DB_PASSWORD=
+
+GROQ_API_KEY=masukkan_api_key_groq_anda_di_sini
+```
+
+### 4. Build & Jalankan Server
+
+Buka terminal/CMD di dalam folder proyek, lalu jalankan perintah berikut secara berurutan:
+
+```bash
+# 1. Install dependensi PHP & Node
+composer install
+npm install
+
+# 2. Generate Application Key & Link Storage
+php artisan key:generate
+php artisan storage:link
+
+# 3. Migrasi & Seeding Database (Penting untuk data awal & Katalog AI)
+php artisan migrate:fresh --seed
+
+# 4. Build assets CSS/JS
+npm run build
+# Atau gunakan 'npm run dev' untuk mode development
+
+# 5. Jalankan Web Server
+php artisan serve
+```
+
+> **Catatan Real-time**: Jika Anda ingin menjalankan fitur *real-time notifications*, buka terminal tambahan dan jalankan `php artisan reverb:start`.
+
+Akses Aplikasi di: [http://localhost:8000](http://localhost:8000)
+
+---
+
+## 📂 Struktur Proyek Terbaru
+
+```text
+UrbanFarm/
+├── app/
+│   ├── Http/Controllers/   # Logika Bisnis (AiController, JadwalController, dll)
+│   └── Models/             # Skema Relasi Database
+├── bootstrap/
+├── config/                 # Pengaturan global & Reverb
+├── database/
+│   ├── migrations/         # Struktur Tabel
+│   └── seeders/            # Dummy Data & Data Katalog Tanaman
+├── public/
+│   └── storage/            # Tempat upload logo aplikasi (Symlink)
+├── resources/
+│   ├── css/
+│   │   └── app.css         # Tailwind & Aesthetic Frost CSS Styles
+│   ├── js/
+│   └── views/
+│       ├── admin/          # Antarmuka Admin Panel (Manajemen Teks)
+│       ├── layouts/        # Sidebar, Topbar, & Template Utama
+│       ├── katalog/        # Modul Edukasi Bibit
+│       ├── jadwal/         # Modul Alur Kerja & Progress AI
+│       └── ai/             # Interface Chatbot Llama-3
+├── routes/
+│   ├── web.php             # Rute Halaman & Middleware
+│   └── channels.php        # Konfigurasi WebSocket
+├── .env                    # Environment Variables
+└── package.json
+```
