@@ -10,6 +10,31 @@ class TanamanSeeder extends Seeder
 {
     public function run()
     {
+        $videoMap = [
+            'rice' => 'qSxx6UAqeYg',
+            'maize' => 'AHpsLJ-18mg',
+            'chickpea' => 'ONdoU_8byJ4',
+            'kidneybeans' => 'ar9G2YH2YTk',
+            'pigeonpeas' => 'uasHhFUIHx0',
+            'mothbeans' => 'PyTMQTjVIaY',
+            'mungbean' => 'C12elYjk6eY',
+            'blackgram' => 'ZynFEdm9Knw',
+            'lentil' => 'JjbwRuQch3A',
+            'pomegranate' => 'tWXYHcSOwI8',
+            'banana' => 'byykhzRiMd8',
+            'mango' => 'NzxHLX7XWNY',
+            'grapes' => 'O31vtVSP0O0',
+            'watermelon' => 'Po6M1B4Usxo',
+            'muskmelon' => '32HPZgQrDpY',
+            'apple' => 'kjBfLEDvTGw',
+            'orange' => 'f0CzLXi3o7k',
+            'papaya' => 'aEtSOWWCqQE',
+            'coconut' => 'xpxBxX64DHg',
+            'cotton' => 'GV19n_aw5Ak',
+            'jute' => '3wHvY5pYzNM',
+            'coffee' => 'jsaQ4v96yCM',
+        ];
+
         DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         KatalogTanaman::truncate();
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
@@ -45,7 +70,7 @@ class TanamanSeeder extends Seeder
                     'jarak_tanam_ideal' => "20-30 cm",
                     'deskripsi_edukasi' => "Tanaman " . ucfirst($label) . " cocok di pH " . round($data['ph'], 1),
                     'foto_tanaman'      => $namaFoto, // Menyimpan hanya nama file + ekstensi
-                    'video_id'          => "D5S_m87vY6w",
+                    'video_id'          => $videoMap[$label] ?? null,
                 ]);
                 $insertedCrops[] = $label;
             }
