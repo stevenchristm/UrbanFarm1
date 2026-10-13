@@ -120,7 +120,7 @@ Jawablah dengan gaya bahasa yang ramah dan solutif.";
                     ->timeout(60)
                     ->retry(3, 100)
                     ->post($url, [
-                        "model" => "llama-3.3-70b-versatile",
+                        "model" => "openai/gpt-oss-120b",
                         "messages" => $messages,
                         "temperature" => 0.6
                     ]);

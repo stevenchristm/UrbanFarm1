@@ -166,7 +166,7 @@ class JadwalController extends Controller
         $url = "https://api.groq.com/openai/v1/chat/completions";
         
         $payload = [
-            "model" => "llama-3.1-8b-instant",
+            "model" => "openai/gpt-oss-120b",
             "messages" => [
                 ["role" => "user", "content" => $prompt]
             ],
